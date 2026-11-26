@@ -1,11 +1,10 @@
-export async function chargerUtilisateurs(limite = 5, base = "https://dummyjson.com") {
+export async function chargerUtilisateurs(limite = 15, base = "https://dummyjson.com") {
   try {
-    const response = await fetch(`${base}/users?limit=${limite}`);
+    const response = await fetch(`${base}/users?limit=${15}`);
 
     if (!response.ok) {
       throw new Error(`Erreur HTTP ${response.status}`);
     }
-
     const { users } = await response.json();
 
     return users.map(({ id, firstName, lastName, email }) => ({

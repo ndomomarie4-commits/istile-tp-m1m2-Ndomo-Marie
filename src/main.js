@@ -10,6 +10,7 @@ import {
   majNote,
 } from "./etudiants.js";
 import { chargerUtilisateurs, chargerUtilisateur } from "./charger.js";
+import { rechercher } from "./recherche.js";
 
 globalThis.fetch = simulerFetch;
 
@@ -47,3 +48,11 @@ console.log(
   "Scénario 3 (erreur réseau) :",
   await chargerUtilisateurs(3, "https://hote-invalide.exemple")
 );
+
+// Recherche (liste locale + API simulée) avec une seule fonction
+for (const terme of ["aicha", "genie", "emily", "zzz"]) {
+  const { etudiants: trouves, utilisateurs } = await rechercher(terme, etudiants);
+  console.log(
+    `Recherche « ${terme} » : ${trouves.length} étudiant(s) local(aux), ${utilisateurs.length} utilisateur(s) API`
+  );
+}
